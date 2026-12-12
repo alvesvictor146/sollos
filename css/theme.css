@@ -199,6 +199,12 @@ html[lang="en"] .theme-toggle-label::after {
 html[lang="en"][data-theme="dark"] .theme-toggle-label::after {
   content: 'Dark';
 }
+html[lang="zh-CN"] .theme-toggle-label::after {
+  content: '浅色';
+}
+html[lang="zh-CN"][data-theme="dark"] .theme-toggle-label::after {
+  content: '深色';
+}
 
 [data-theme="dark"] .theme-toggle-btn:hover {
   border-color: var(--gold);
@@ -909,6 +915,93 @@ html[lang="en"][data-theme="dark"] .theme-toggle-label::after {
 [data-theme="light"] .track-card:hover {
   border-color: var(--crimson);
   box-shadow: 0 16px 40px rgba(142, 27, 31, 0.12);
+}
+
+/* Portfólio Completo Track Record no Tema Escuro e Claro */
+[data-theme="dark"] .track-filter-pill:hover {
+  border-color: var(--gold);
+  color: var(--text-pure);
+}
+
+[data-theme="dark"] .track-filter-pill.active {
+  background: var(--gold-gradient);
+  border-color: var(--gold-light);
+  color: #060607;
+}
+
+[data-theme="dark"] .track-portfolio-grid {
+  scrollbar-color: rgba(198, 161, 91, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .track-portfolio-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .track-portfolio-grid::-webkit-scrollbar-thumb {
+  background: rgba(198, 161, 91, 0.45);
+}
+
+[data-theme="dark"] .track-mini-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 14px 36px rgba(198, 161, 91, 0.14);
+}
+
+[data-theme="dark"] .track-mini-year {
+  background: var(--gold-gradient);
+  color: #060607;
+}
+
+[data-theme="dark"] .track-mini-cat {
+  color: var(--gold-light);
+  border-color: rgba(198, 161, 91, 0.4);
+}
+
+[data-theme="dark"] .track-mini-loc,
+[data-theme="dark"] .track-mini-link {
+  color: var(--gold);
+}
+
+[data-theme="dark"] .track-mini-link:hover {
+  color: var(--gold-light);
+}
+
+[data-theme="light"] .track-filter-pill {
+  background: #FFFFFF;
+  border-color: rgba(24, 24, 27, 0.14);
+  color: #52525B;
+}
+
+[data-theme="light"] .track-filter-pill:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+[data-theme="light"] .track-filter-pill.active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .track-mini-card {
+  background: #FFFFFF;
+  border-color: rgba(24, 24, 27, 0.08);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .track-mini-card:hover {
+  border-color: var(--crimson);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Tarja de Logotipos Parceiros no Tema Escuro e Claro */
+[data-theme="dark"] .partner-logo-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 8px 22px rgba(198, 161, 91, 0.25);
+}
+
+[data-theme="light"] .partner-logo-card {
+  border-color: rgba(24, 24, 27, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
 

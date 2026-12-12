@@ -84,6 +84,11 @@ const SOLLOS_I18N_DATA = {
     track_c3_title: "Venda de Terreno Colgate-Palmolive",
     track_c3_desc: "Venda de Terreno da Colgate Palmolive para construção do Living Magic Osasco.",
     track_cta_btn: "Consultar Detalhes ➔",
+    track_f_all: "Todos (37)",
+    track_f_bigbox: "Big Box & Atacarejo",
+    track_f_cd: "Centros de Distribuição",
+    track_f_shopping: "Power Centers & Shoppings",
+    track_f_terreno: "Terrenos & Incorporação",
 
     // Credibilidade
     cred_eyebrow: "CREDIBILIDADE & CONFIANÇA",
@@ -247,6 +252,11 @@ const SOLLOS_I18N_DATA = {
     track_c3_title: "Colgate-Palmolive Land Transaction",
     track_c3_desc: "Sale of Colgate-Palmolive strategic land plot for the development of Living Magic Osasco.",
     track_cta_btn: "Inquire Details ➔",
+    track_f_all: "All (37)",
+    track_f_bigbox: "Big Box & Cash & Carry",
+    track_f_cd: "Distribution Centers",
+    track_f_shopping: "Power Centers & Malls",
+    track_f_terreno: "Land & Development",
 
     // Credibilidade
     cred_eyebrow: "CREDIBILITY & TRUST",
@@ -328,6 +338,174 @@ const SOLLOS_I18N_DATA = {
     // Modal
     modal_close_label: "Close window",
     modal_btn_talk: "Speak with a Specialist"
+  },
+
+  zh: {
+    // Header & Navigation
+    nav_institucional: "关于我们",
+    nav_expertise: "核心专长",
+    nav_track_record: "经典案例",
+    nav_credibilidade: "企业信誉",
+    nav_parceiros: "合作伙伴",
+    nav_contato: "联系我们",
+    btn_contact_header: "立即咨询",
+    theme_toggle_title: "切换浅色与深色主题",
+    lang_toggle_title: "切换语言 (Português / English / 中文)",
+
+    // Preloader
+    preloader_subtitle: "40年房地产前沿领航",
+
+    // Hero Section
+    hero_eyebrow: "始于 1986 · 40年行业传承",
+    hero_title_line1: "架构房地产市场的",
+    hero_title_market: "未来",
+    hero_title_realestate: "新格局",
+    hero_desc: "四十年稳健积淀，融合金融智慧、严谨法律保障与卓越技术实力，服务巴西大型企业与机构投资者。",
+    hero_btn_expertise: "核心专长",
+    hero_btn_dialogue: "开启对话",
+    hero_scroll: "向下滚动",
+
+    // Ticker Marquee
+    ticker_cri: "资产证券化 (CRI)",
+    ticker_bts: "定制开发 (BUILD TO SUIT)",
+    ticker_ma: "并购重组 (M&A)",
+    ticker_dd: "多学科尽职调查",
+    ticker_valuation: "NBR 14.653 资产估值",
+    ticker_slb: "售后回租 (SALE & LEASEBACK)",
+    ticker_retail: "大型商业综合体与街区",
+    ticker_years: "40年稳健实力",
+
+    // Institucional
+    inst_eyebrow: "公司简介",
+    inst_title: "<strong>SOLLOS</strong> 房地产开发与<br>商业地产架构集团",
+    inst_lead: "自 <strong>1986 年</strong>起深耕巴西房地产市场，长期服务于巴西及跨国领军企业。",
+    inst_body1: "<strong>SOLLOS</strong> 秉持提供最高品质服务的宗旨，运用前沿方法与技术，在充满活力与高要求的经济环境中前瞻性地满足客户需求。",
+    inst_body2: "专注于复杂商业交易架构，我们将顶尖金融工程与深厚技术严谨性相结合，将市场机遇转化为持久的资产价值。",
+    inst_btn: "探索核心方案",
+
+    // Institucional Stats
+    stat_years_title: "年行业传承",
+    stat_years_desc: "创立于 1986 年，在巴西建立稳固持久的商业合作关系。",
+    stat_legal_title: "法律安全保障",
+    stat_legal_desc: "严谨的尽职调查与审计流程，全面保护资产与战略决策。",
+    stat_locados_title: "平方米累计租赁",
+    stat_locados_desc: "在结构化交易与企业级核心资产中累计租赁超过 500 万平方米。",
+    stat_comerc_title: "平方米累计成交",
+    stat_comerc_desc: "在大型房地产交易中累计完成超过 300 万平方米商业化运作。",
+
+    // Expertise
+    exp_eyebrow: "核心专长",
+    exp_title: "高复杂度<strong>专业方案</strong>",
+    card_view_details: "查看详情",
+
+    // Video Showcase
+    video_badge: "尽职调查与技术智能",
+    video_title: "金融工程与资产审计",
+    video_desc: "以先进方法论、可行性分析与合规严谨性降低风险，为巴西全境打造高端核心资产。",
+
+    // Track Record
+    track_label: "历史里程碑与代表案例",
+    track_title: "奠定我们轨迹的<br><strong>代表性项目</strong>",
+    track_subtitle: "与巴西领先企业集团合作完成的重大交易与标志性地产项目。",
+    track_c1_tag: "零售与购物中心 • 2009",
+    track_c1_metric: "Shopping União de Osasco",
+    track_c1_title: "ABB 资产出售架构 → Grupo Savoy",
+    track_c1_desc: "为 ABB 与 Grupo Savoy 架构资产出售交易，促成 2009 年奥萨斯库 União 购物中心落成。",
+    track_c2_tag: "AAA 级物流 • 100,000 m²",
+    track_c2_metric: "Complexo CONE Suape • 累西腓 / PE",
+    track_c2_title: "AAA 级物流中心租赁 → GPA 集团",
+    track_c2_desc: "在累西腓 CONE SUAPE 物流园为 GPA 达成 100,000 平方米超甲级仓库租赁。",
+    track_c3_tag: "土地开发与结构化出售",
+    track_c3_metric: "Living Magic Osasco • 奥萨斯库 / SP",
+    track_c3_title: "高露洁棕榄 (Colgate-Palmolive) 土地出售",
+    track_c3_desc: "完成高露洁棕榄工业土地出售交易，用于开发 Living Magic Osasco 住宅项目。",
+    track_cta_btn: "咨询详情 ➔",
+    track_f_all: "全部 (37)",
+    track_f_bigbox: "Big Box 与仓储批发",
+    track_f_cd: "区域配送中心",
+    track_f_shopping: "Power Centers 与购物中心",
+    track_f_terreno: "土地与住宅开发",
+
+    // Credibilidade
+    cred_eyebrow: "信誉与信赖",
+    cred_title: "与市场巨头共筑<br><strong>行业未来</strong>",
+    cred_lead: "Sollos 的稳健根基建立在数十年透明合作之上。我们与巴西顶级金融机构及零售巨头协同运作，架构高复杂度商业交易。",
+    pillar1_title: "法律安全",
+    pillar1_desc: "严密的尽职调查与审计流程，确保每一项结构化交易的完整性、文件合规性与可持续性。",
+    pillar2_title: "卓越绩效",
+    pillar2_desc: "通过智能化金融架构、风险缓释与资产负债表优化，精准实现回报最大化。",
+    pillar3_title: "专属人脉网络",
+    pillar3_desc: "直通巴西顶级房地产投资基金 (FIIs)、投资银行、机构投资者及领军零售连锁。",
+
+    // Parceiros
+    parc_eyebrow: "市场生态体系",
+    parc_title: "连接行业<strong>核心领军者</strong>",
+    parc1_name: "金融机构",
+    parc1_type: "投资银行",
+    parc2_name: "投资基金",
+    parc2_type: "FIIs 与私募股权",
+    parc3_name: "全国性零售商",
+    parc3_type: "大型主力店 (Big Box)",
+    parc4_name: "资产证券化机构",
+    parc4_type: "CRI 发行",
+    parc5_name: "开发商",
+    parc5_type: "物流与商业地产",
+    parc6_name: "顶级律所",
+    parc6_type: "尽职调查与合规",
+
+    // Contato
+    cont_eyebrow: "服务渠道",
+    cont_title: "随时准备<br><strong>服务您的企业</strong>",
+    cont_lead: "欢迎联系我们的专业团队，洽谈项目合作、预约会议或咨询房地产结构化服务详情。",
+    cont_loc_title: "办公地址",
+    cont_phone_title: "联系电话",
+    cont_email_title: "电子邮箱",
+
+    // Formulário
+    form_label_name: "您的姓名",
+    form_placeholder_name: "请输入您的姓名",
+    form_label_company: "公司名称",
+    form_placeholder_company: "请输入公司名称",
+    form_label_email: "企业邮箱",
+    form_placeholder_email: "name@company.com",
+    form_label_phone: "电话 / WhatsApp",
+    form_placeholder_phone: "+55 (11) 99999-9999",
+    form_label_service: "意向服务",
+    form_opt_default: "请选择您关注的业务领域...",
+    form_opt_securitizacao: "应收账款证券化 (CRI)",
+    form_opt_bts: "定制开发 Build to Suit (BTS)",
+    form_opt_ma: "并购重组 (M&A)",
+    form_opt_dd: "尽职调查与房地产审计",
+    form_opt_val: "资产估值 (NBR 14.653 / IVS)",
+    form_opt_slb: "资产盘活 (Sale & Leaseback)",
+    form_opt_retail: "商业零售开发 (Power Centers)",
+    form_opt_other: "其他定制化架构",
+    form_label_message: "项目详情或资产描述",
+    form_placeholder_message: "请简述您的项目需求或交易意向...",
+    form_btn_submit: "提交保密咨询",
+    form_sending: "正在发送...",
+    form_success_msg: "<strong>信息发送成功！</strong><br>Sollos 资深执行团队将尽快与您联系，深入沟通您的项目需求。",
+
+    // Rodapé
+    footer_bio: "自 1986 年起，Sollos 持续引领巴西商业地产变革。专注于复杂交易架构，为大型企业提供融合金融工程与专业技术的定制化解决方案。",
+    footer_col_expertise: "核心专长",
+    footer_col_sollos: "SOLLOS",
+    footer_link_quemsomos: "关于我们",
+    footer_link_parceiros: "合作伙伴",
+    footer_link_diferenciais: "核心优势",
+    footer_link_trabalhe: "加入我们",
+    footer_link_imprensa: "媒体中心",
+    footer_col_contato: "联系方式",
+    footer_col_lideranca: "领导团队",
+    footer_exec_solla: "业务架构总监 (Head)",
+    footer_exec_madalena: "财务总监 (Head)",
+    footer_copyright: "© 1986 - 2026 SOLLOS Incorporações e Empreendimentos Imobiliários. 保留所有权利。",
+    footer_dev_prefix: "技术开发：",
+    footer_tagline: "巴西 40 年房地产前沿领航与金融工程典范。",
+
+    // Modal
+    modal_close_label: "关闭窗口",
+    modal_btn_talk: "联系专业顾问"
   }
 };
 
@@ -372,6 +550,24 @@ const SOLLOS_SERVICES_I18N = {
         { title: 'Operational Flexibility', desc: 'Tailored covenants and amortization schedules strictly aligned with your business cash flow dynamics.' }
       ],
       ctaText: 'Structure a CRI Transaction'
+    },
+    zh: {
+      title: '房地产应收账款证券化',
+      shortTitle: '资产证券化 (CRI)',
+      subtitle: '将非流动性资产转化为精密的资本市场金融工具',
+      cardSubtitle: '房地产应收账款结构化',
+      cardSummary: '将非流动性资产转化为可交易资本市场证券，立即释放现金流并实现税务优化。',
+      tag: '资本市场',
+      lead: '资产证券化是一种精密的金融机制，可将房地产抵押、商业租赁或分期销售应收账款等非流动性资产转化为资本市场可交易证券。',
+      description: 'Sollos 提供端到端的资产证券化交易架构，专注于房地产应收账款凭证 (CRI)。我们为开发商量身设计方案，提前变现未来现金流，提供充沛流动性。',
+      benefitsTitle: '核心战略优势',
+      benefits: [
+        { title: '即时流动性', desc: '将长期分期应收款即刻转化为账面可用现金流。' },
+        { title: '税务优惠', desc: '为个人投资者认购 CRI 提供极具吸引力的免税政策优势。' },
+        { title: '表外融资结构', desc: '通过资产出表优化企业资产负债率与资本效率。' },
+        { title: '运营灵活性', desc: '契约条款与偿付计划完全贴合企业自身现金流周期。' }
+      ],
+      ctaText: '架构 CRI 证券化交易'
     }
   },
 
@@ -414,6 +610,24 @@ const SOLLOS_SERVICES_I18N = {
         { title: 'Superior Build Standard', desc: 'Modern facilities compliant with international green building, ESG, and energy efficiency certifications.' }
       ],
       ctaText: 'Initiate a BTS Project'
+    },
+    zh: {
+      title: '定制开发 Build to Suit (BTS)',
+      shortTitle: '定制开发 (BTS)',
+      subtitle: '针对长期非标准租赁合约量身定制工业与商业物业',
+      cardSubtitle: '长期定制化开发',
+      cardSummary: '为企业量身打造专属商业或工业设施，避免大额资本沉淀并签署 10 至 20 年长期稳健租约。',
+      tag: '定制开发',
+      lead: 'Build to Suit (BTS) 模式下，物业的建设或改造完全依照特定承租方的技术标准与运营需求专属打造。',
+      description: '企业无需将宝贵资本沉淀于自建总部、工厂或配送中心，而是全神贯注于核心业务；Sollos 负责引入机构投资者按需兴建，并签署长期定制化租约。',
+      benefitsTitle: '战略优势',
+      benefits: [
+        { title: '全面定制化', desc: '建筑布局、区位选址与工程标准完全契合您的业务流程。' },
+        { title: '资金高效率', desc: '完整保留营运资金用于主营业务扩张与核心投资。' },
+        { title: '高度可预测性', desc: '10 至 20 年长期稳定合约保障资产与运营安全。' },
+        { title: '卓越建筑标准', desc: '现代化设施配备可持续发展与高能效认证。' }
+      ],
+      ctaText: '启动 BTS 定制项目'
     }
   },
 
@@ -456,6 +670,24 @@ const SOLLOS_SERVICES_I18N = {
         { title: 'Total Confidentiality', desc: 'Institutional protocols upholding the highest standards of discretion and corporate governance.' }
       ],
       ctaText: 'Request Confidential M&A Advisory'
+    },
+    zh: {
+      title: '并购重组 (M&A)',
+      shortTitle: '并购重组 (M&A)',
+      subtitle: '战略扩张、市场整合与高绩效公司治理',
+      cardSubtitle: '买方与卖方专业顾问',
+      cardSummary: '以绝对保密为前提，提供企业级资产估值、交易架构设计与并购整合全流程服务。',
+      tag: '战略顾问',
+      lead: '并购 (M&A) 是企业实现外延式增长、多元化不动产组合或巩固行业领先地位的核心引擎。',
+      description: 'Sollos 提供全流程买方 (Buy-Side) 与卖方 (Sell-Side) 并购顾问服务，涵盖标的筛选、财务建模、法律结构设计、条款谈判直至最终交割。',
+      benefitsTitle: '我们的服务范围',
+      benefits: [
+        { title: '精准标的发掘', desc: '保密筛选优质房地产资产或一线机构投资伙伴。' },
+        { title: '财务建模与估值', desc: '深度技术评估确保公允定价与价值最大化。' },
+        { title: '谈判与交割', desc: '高效推进 SPA 协议与治理架构，实现无摩擦交割。' },
+        { title: '严格保密机制', desc: '全程执行最高标准的商业保密与合规治理协议。' }
+      ],
+      ctaText: '预约保密并购咨询'
     }
   },
 
@@ -498,6 +730,24 @@ const SOLLOS_SERVICES_I18N = {
         { title: 'Executive Opinion Report', desc: 'Comprehensive analytical report with risk matrix facilitating informed board-level investment decisions.' }
       ],
       ctaText: 'Engage Due Diligence / Audit Services'
+    },
+    zh: {
+      title: '尽职调查与房地产审计',
+      shortTitle: '尽职调查与审计',
+      subtitle: '法律安全保障、监管合规与深度风险缓释',
+      cardSubtitle: '法律与技术审计',
+      cardSummary: '跨学科深度排查产权、技术、环境与税务合规隐患，全面护航重大投资决策。',
+      tag: '法律保障',
+      lead: '尽职调查与房地产审计是任何大型不动产投资或开发交易中不可或缺的风险防火墙。',
+      description: 'Sollos 跨学科团队对目标资产或企业的法律、工程技术、环境及财务合规进行穿透式审查，精准识别隐性负债、产权瑕疵或城市规划限制。',
+      benefitsTitle: '多学科审查范围',
+      benefits: [
+        { title: '法律与产权', desc: '全面核查历史产权链条、完税证明、未决诉讼与法律纠纷。' },
+        { title: '技术与建筑', desc: '核验竣工许可、消防合规、建筑规范及土地开发潜力。' },
+        { title: '环境与卫生', desc: '排查土壤污染隐患、环保许可及生态保护区限制。' },
+        { title: '决策评估报告', desc: '出具附带风险矩阵的执行级分析报告，支撑董事会决策。' }
+      ],
+      ctaText: '委托审计与尽调服务'
     }
   },
 
@@ -540,6 +790,24 @@ const SOLLOS_SERVICES_I18N = {
         { title: 'Certified Rigor', desc: 'Official endorsement by chartered engineers with registered ART/RRT credentials and transparent criteria.' }
       ],
       ctaText: 'Request Valuation Proposal'
+    },
+    zh: {
+      title: '资产估值与技术评估',
+      shortTitle: '资产估值 (Valuation)',
+      subtitle: '严格遵循 ABNT 与国际 IVS 标准的精准市场估值',
+      cardSubtitle: '技术估值工程',
+      cardSummary: '运用现金流折现 (DCF) 与市场比较法出具符合 NBR 14.653 及 IVS 标准的权威评估报告。',
+      tag: '评估工程',
+      lead: 'Sollos 的资产估值服务远不止于经验性定价，而是建立在严谨的经济工程学之上。',
+      description: '我们采用现金流折现法 (DCF)、直接市场比较法与剩余法等国际公认模型，严格遵循巴西 ABNT NBR 14.653 及国际 IVS 标准，服务于银行抵押、并购定价与 IFRS 公允价值计量。',
+      benefitsTitle: '权威报告应用场景',
+      benefits: [
+        { title: '银行信贷担保', desc: '获巴西主流金融机构高度认可的抵押与债券发行评估报告。' },
+        { title: '并购与资产剥离', desc: '为大型资产组合买卖双方提供高精度定价依据。' },
+        { title: '会计与 IFRS 合规', desc: '支持资产减值测试、收购价格分摊 (PPA) 与净资产重估。' },
+        { title: '规范严谨性', desc: '由持证资深工程师与评估专家签署，具备完整可审计依据。' }
+      ],
+      ctaText: '申请资产估值方案'
     }
   },
 
@@ -582,6 +850,24 @@ const SOLLOS_SERVICES_I18N = {
         { title: 'Operational Stability', desc: 'Robust long-term lease covenants guaranteeing tenancy security and protecting facility capital improvements.' }
       ],
       ctaText: 'Simulate Sale & Leaseback Operation'
+    },
+    zh: {
+      title: '资产盘活 (Sale & Leaseback)',
+      shortTitle: '售后回租 (SLB)',
+      subtitle: '释放不动产沉淀资本，同时保留长期运营控制权',
+      cardSubtitle: '企业资本盘活',
+      cardSummary: '将自有总部、物流园或门店出售给机构投资者并签署长期回租合约，迅速回笼现金。',
+      tag: '资本盘活',
+      lead: '售后回租 (Sale & Leaseback) 允许企业在不中断运营的前提下，将重资产转化为高流动性营运资本。',
+      description: '企业将工业、物流或零售物业出售给 Sollos 连接的一线投资基金，同时签署 10 至 20 年长期租赁协议，将沉睡资产转化为扩展核心业务的强劲资金流。',
+      benefitsTitle: '企业核心收益',
+      benefits: [
+        { title: '大额现金回流', desc: '按公允市场价一次性变现不动产，立即充实企业流动性。' },
+        { title: '运营零中断', desc: '以长期租户身份继续无缝使用原有核心生产或商业场所。' },
+        { title: '财务指标优化', desc: '改善净资产收益率 (ROE) 与资本周转效率。' },
+        { title: '税务结构优化', desc: '租金支出依法可作为企业运营费用进行税务抵扣。' }
+      ],
+      ctaText: '测算售后回租方案'
     }
   },
 
@@ -644,13 +930,23 @@ class SollosI18n {
   }
 
   initLangToggle() {
-    const toggleBtn = document.getElementById('langToggleBtn');
-    if (!toggleBtn) return;
-
-    toggleBtn.addEventListener('click', () => {
-      const nextLang = this.currentLang === 'pt' ? 'en' : 'pt';
-      this.setLanguage(nextLang);
+    const pills = document.querySelectorAll('.lang-pill[data-lang]');
+    pills.forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const lang = pill.getAttribute('data-lang');
+        if (lang) this.setLanguage(lang);
+      });
     });
+
+    const toggleBtn = document.getElementById('langToggleBtn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const order = ['pt', 'en', 'zh'];
+        const nextIdx = (order.indexOf(this.currentLang) + 1) % order.length;
+        this.setLanguage(order[nextIdx]);
+      });
+    }
   }
 
   setLanguage(lang) {
@@ -666,26 +962,20 @@ class SollosI18n {
   }
 
   applyLanguage(lang) {
-    document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
+    document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : lang === 'zh' ? 'zh-CN' : 'en');
 
     // Atualiza indicadores visuais do botão de idioma
     const optPt = document.getElementById('langOptPt');
     const optEn = document.getElementById('langOptEn');
+    const optZh = document.getElementById('langOptZh');
     const toggleBtn = document.getElementById('langToggleBtn');
 
-    if (optPt && optEn) {
-      if (lang === 'pt') {
-        optPt.classList.add('active');
-        optEn.classList.remove('active');
-      } else {
-        optPt.classList.remove('active');
-        optEn.classList.add('active');
-      }
-    }
+    if (optPt) optPt.classList.toggle('active', lang === 'pt');
+    if (optEn) optEn.classList.toggle('active', lang === 'en');
+    if (optZh) optZh.classList.toggle('active', lang === 'zh');
 
     if (toggleBtn) {
       toggleBtn.setAttribute('title', this.data[lang].lang_toggle_title);
-      toggleBtn.setAttribute('aria-label', lang === 'pt' ? 'Alternar idioma para Inglês' : 'Switch language to Portuguese');
     }
 
     const themeBtn = document.getElementById('themeToggleBtn');
@@ -721,7 +1011,7 @@ class SollosI18n {
         const tagEl = card.querySelector('.service-tag');
         const exploreEl = card.querySelector('.service-explore-link span:first-child');
 
-        const localized = sData[lang];
+        const localized = sData[lang] || sData['en'] || sData['pt'];
         if (titleEl) titleEl.textContent = localized.shortTitle;
         if (subtitleEl) subtitleEl.textContent = localized.cardSubtitle;
         if (summaryEl) summaryEl.textContent = localized.cardSummary;
@@ -732,12 +1022,12 @@ class SollosI18n {
 
     // 4. Atualiza os links de serviços no rodapé
     const footerLinks = {
-      'securitizacao': lang === 'pt' ? 'Securitização' : 'Securitization',
-      'build-to-suit': 'Build To Suit',
-      'fusoes-aquisicoes': lang === 'pt' ? 'Fusões e Aquisições' : 'Mergers & Acquisitions',
-      'due-diligence': lang === 'pt' ? 'Due Diligence' : 'Due Diligence',
-      'valuation': lang === 'pt' ? 'Valuation' : 'Valuation',
-      'sale-leaseback': 'Sale & Leaseback'
+      'securitizacao': lang === 'pt' ? 'Securitização' : lang === 'zh' ? '资产证券化' : 'Securitization',
+      'build-to-suit': lang === 'zh' ? '定制开发 (BTS)' : 'Build To Suit',
+      'fusoes-aquisicoes': lang === 'pt' ? 'Fusões e Aquisições' : lang === 'zh' ? '并购重组 (M&A)' : 'Mergers & Acquisitions',
+      'due-diligence': lang === 'zh' ? '尽职调查' : 'Due Diligence',
+      'valuation': lang === 'zh' ? '资产估值' : 'Valuation',
+      'sale-leaseback': lang === 'zh' ? '售后回租' : 'Sale & Leaseback'
     };
 
     document.querySelectorAll('.footer-nav-link[data-service-trigger]').forEach(link => {
@@ -767,6 +1057,11 @@ class SollosI18n {
           opt.textContent = opts[opt.value];
         }
       });
+    }
+
+    // 6. Atualiza o portfólio de Track Record no idioma selecionado
+    if (window.sollosApp && typeof window.sollosApp.renderTrackPortfolio === 'function') {
+      window.sollosApp.renderTrackPortfolio();
     }
   }
 

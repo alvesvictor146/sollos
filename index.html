@@ -24,7 +24,7 @@
       var savedTheme = localStorage.getItem('sollos-theme') || 'light';
       document.documentElement.setAttribute('data-theme', savedTheme);
       var savedLang = localStorage.getItem('sollos-lang') || 'pt';
-      document.documentElement.setAttribute('lang', savedLang === 'pt' ? 'pt-BR' : 'en');
+      document.documentElement.setAttribute('lang', savedLang === 'pt' ? 'pt-BR' : savedLang === 'zh' ? 'zh-CN' : 'en');
     })();
   </script>
 
@@ -104,8 +104,8 @@
           <span class="theme-toggle-label"></span>
         </button>
 
-        <!-- Botão de Alternância de Idioma (Português / Inglês) -->
-        <button class="lang-toggle-btn" id="langToggleBtn" aria-label="Alternar idioma para Inglês" title="Alternar idioma (Português / English)">
+        <!-- Botão de Alternância de Idioma (Português / Inglês / Mandarim) -->
+        <div class="lang-toggle-btn" id="langToggleBtn" role="group" aria-label="Seleção de idioma" title="Alternar idioma (Português / English / 中文)">
           <span class="lang-globe-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -114,11 +114,13 @@
             </svg>
           </span>
           <span class="lang-text-wrap">
-            <span class="lang-pill active" id="langOptPt">PT</span>
+            <button type="button" class="lang-pill active" id="langOptPt" data-lang="pt" aria-label="Português">PT</button>
             <span class="lang-divider">/</span>
-            <span class="lang-pill" id="langOptEn">EN</span>
+            <button type="button" class="lang-pill" id="langOptEn" data-lang="en" aria-label="English">EN</button>
+            <span class="lang-divider">/</span>
+            <button type="button" class="lang-pill" id="langOptZh" data-lang="zh" aria-label="中文 (Mandarim)">中文</button>
           </span>
-        </button>
+        </div>
 
         <!-- CTA Header -->
         <div class="magnetic-btn-wrap" data-magnetic-strength="0.3">
@@ -600,6 +602,19 @@
           </div>
         </article>
       </div>
+
+      <!-- Portfólio Completo Track Record (37 Operações 1995 - 2027) -->
+      <div class="track-filter-pills" role="tablist" aria-label="Filtrar portfólio Track Record">
+        <button type="button" class="track-filter-pill active" data-track-filter="all" data-i18n="track_f_all">Todos (37)</button>
+        <button type="button" class="track-filter-pill" data-track-filter="bigbox" data-i18n="track_f_bigbox">Big Box &amp; Atacarejo</button>
+        <button type="button" class="track-filter-pill" data-track-filter="cd" data-i18n="track_f_cd">Centros de Distribuição</button>
+        <button type="button" class="track-filter-pill" data-track-filter="shopping" data-i18n="track_f_shopping">Power Centers &amp; Shoppings</button>
+        <button type="button" class="track-filter-pill" data-track-filter="terreno" data-i18n="track_f_terreno">Terrenos &amp; Incorporação</button>
+      </div>
+
+      <div class="track-portfolio-grid" id="trackPortfolioGrid">
+        <!-- Renderizado dinamicamente via main.js -->
+      </div>
     </div>
   </section>
 
@@ -714,6 +729,13 @@
           <div class="parceiro-name" data-i18n="parc6_name">Bancas Jurídicas</div>
           <div class="parceiro-type" data-i18n="parc6_type">Due Diligence & Compliance</div>
         </div>
+      </div>
+    </div>
+
+    <!-- Tarja Horizontal Sequencial de Logotipos (121 Empresas Parceiras) -->
+    <div class="partner-logos-marquee" aria-label="Empresas Parceiras">
+      <div class="partner-logos-track" id="partnerLogosTrack">
+        <!-- Renderizado sequencialmente via main.js (121 logotipos) -->
       </div>
     </div>
   </section>

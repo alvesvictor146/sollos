@@ -148,6 +148,7 @@ class SollosApp {
   constructor() {
     this.services = SOLLOS_SERVICES;
     this.activeServiceKey = null;
+    this.currentTrackFilter = 'all';
     this.init();
   }
 
@@ -160,6 +161,8 @@ class SollosApp {
     this.initHeaderScroll();
     this.initMobileNav();
     this.initServiceModal();
+    this.initTrackRecordPortfolio();
+    this.initPartnerLogosMarquee();
     this.initContactForm();
     this.initSmoothNavScroll();
     this.checkInitialHash();
@@ -293,6 +296,7 @@ class SollosApp {
     // Fechar Modal
     const closeModal = () => {
       this.activeServiceKey = null;
+    this.currentTrackFilter = 'all';
       modal.classList.remove('active');
       document.body.style.overflow = '';
       if (window.location.hash.startsWith('#servico-')) {
@@ -490,6 +494,100 @@ class SollosApp {
   /* -------------------------------------------------------------
      SAFE VIDEO AUTOPLAY ENGINE (HERO & SHOWCASE VÍDEOS)
   ------------------------------------------------------------- */
+  /* -------------------------------------------------------------
+     PORTFÓLIO COMPLETO TRACK RECORD (37 OPERAÇÕES)
+  ------------------------------------------------------------- */
+  initTrackRecordPortfolio() {
+    const pills = document.querySelectorAll('.track-filter-pill');
+    pills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pills.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.currentTrackFilter = btn.dataset.trackFilter || 'all';
+        this.renderTrackPortfolio();
+      });
+    });
+
+    this.renderTrackPortfolio();
+  }
+
+  renderTrackPortfolio() {
+    const grid = document.getElementById('trackPortfolioGrid');
+    if (!grid) return;
+
+    const lang = window.sollosI18n ? window.sollosI18n.currentLang : 'pt';
+    const items = this.currentTrackFilter === 'all'
+      ? SOLLOS_TRACK_RECORD_PORTFOLIO
+      : SOLLOS_TRACK_RECORD_PORTFOLIO.filter(i => i.cat === this.currentTrackFilter);
+
+    grid.innerHTML = '';
+    items.forEach(item => {
+      const title = lang === 'en' ? item.titleEn : lang === 'zh' ? item.titleEn : item.titlePt;
+      const cat = lang === 'en' ? item.catEn : lang === 'zh' ? item.catEn : item.catPt;
+      const ctaText = lang === 'en' ? 'Details ➔' : lang === 'zh' ? '详情 ➔' : 'Detalhes ➔';
+
+      const card = document.createElement('article');
+      card.className = 'track-mini-card';
+      card.innerHTML = `
+        <div class="track-mini-img">
+          <img src="${item.img}" alt="${title} - ${item.loc}" loading="lazy">
+          <span class="track-mini-year">${item.year}</span>
+          <span class="track-mini-cat">${cat}</span>
+        </div>
+        <div class="track-mini-body">
+          <h4 class="track-mini-title">${title}</h4>
+          <div class="track-mini-loc">${item.loc}</div>
+          <div class="track-mini-area">${item.area}</div>
+          <div class="track-mini-footer">
+            <span class="track-mini-partners">${item.partners}</span>
+            <a href="#contato" class="track-mini-link">${ctaText}</a>
+          </div>
+        </div>
+      `;
+
+      const link = card.querySelector('.track-mini-link');
+      if (link) {
+        link.addEventListener('click', (e) => {
+          const contactSection = document.getElementById('contato');
+          if (contactSection) {
+            e.preventDefault();
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            const msgField = document.getElementById('formMessage');
+            if (msgField && !msgField.value.trim()) {
+              msgField.value = lang === 'en'
+                ? `I would like more information about the operation: ${title} (${item.loc} - ${item.year}).`
+                : `Gostaria de mais informações sobre a operação: ${title} (${item.loc} - ${item.year}).`;
+            }
+          }
+        });
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* -------------------------------------------------------------
+     TARJA HORIZONTAL SEQUENCIAL DE LOGOTIPOS (121 PARCEIROS)
+  ------------------------------------------------------------- */
+  initPartnerLogosMarquee() {
+    const partnerLogosTrack = document.getElementById('partnerLogosTrack');
+    if (!partnerLogosTrack) return;
+
+    const totalLogos = 121;
+    const fragment = document.createDocumentFragment();
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 1; i <= totalLogos; i++) {
+        const num = String(i).padStart(3, '0');
+        const card = document.createElement('div');
+        card.className = 'partner-logo-card';
+        if (pass === 1) card.setAttribute('aria-hidden', 'true');
+        card.innerHTML = `<img src="./assets/images/partners/logo_${num}.jpg" alt="Empresa Parceira ${i}" loading="lazy">`;
+        fragment.appendChild(card);
+      }
+    }
+    partnerLogosTrack.appendChild(fragment);
+  }
+
   initHeroVideoAutoplay() {
     const videos = document.querySelectorAll('video[muted]');
     videos.forEach(video => {
@@ -509,6 +607,49 @@ class SollosApp {
     });
   }
 }
+
+// ==========================================================================
+// PORTFÓLIO COMPLETO TRACK RECORD (37 OPERAÇÕES OFICIAIS 1995 - 2027)
+// ==========================================================================
+const SOLLOS_TRACK_RECORD_PORTFOLIO = [
+  { year: "1995", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Atacadão", titleEn: "Big Box Store – Atacadão", loc: "Vila Maria (Marginal Tietê) / SP", area: "Área Construída: 15.000 m²", partners: "Sollos • Atacadão", img: "./assets/images/track_record/p02.jpg" },
+  { year: "1995", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – Atacadão", titleEn: "Distribution Center – Atacadão", loc: "Vila Maria (Marginal Tietê) / SP", area: "Área de Terreno: 95.000 m²", partners: "Sollos • Atacadão", img: "./assets/images/track_record/p03.jpg" },
+  { year: "1997", cat: "terreno", catPt: "Terreno & Incorporação", catEn: "Land & Development", titlePt: "Terreno – Plano 100 / Rossi Residencial (Vida Nova)", titleEn: "Land – Plano 100 / Rossi Residencial (Vida Nova)", loc: "Parque Savoy City / SP", area: "Incorporação Residencial", partners: "Rossi • Sollos • Savoy", img: "./assets/images/track_record/p04.jpg" },
+  { year: "2006", cat: "terreno", catPt: "Incorporação Alto Padrão", catEn: "Luxury Residential Land", titlePt: "Terreno p/ Incorporação Residencial – Condomínio Villa Natura", titleEn: "High-End Residential Land – Villa Natura Condominium", loc: "Av. Washington Luís, 1.277 – Alto da Boa Vista / SP", area: "Incorporação Residencial de Alto Padrão", partners: "America Properties • Sollos", img: "./assets/images/track_record/p05.jpg" },
+  { year: "2008", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – Dia% / FedEx / Patrus", titleEn: "Distribution Center – Dia% / FedEx / Patrus", loc: "Guarulhos / SP", area: "Terreno: 123.705 m² • Construída: 46.947 m²", partners: "FedEx • Patrus • Dia% • Rapidão Cometa • Savoy", img: "./assets/images/track_record/p06.jpg" },
+  { year: "2009", cat: "shopping", catPt: "Shopping Center", catEn: "Shopping Center", titlePt: "Shopping Center União", titleEn: "Shopping Center União", loc: "Osasco / SP", area: "Terreno: 204.000 m² • Construída: 98.000 m²", partners: "Sollos • ABB • Savoy", img: "./assets/images/track_record/p07.jpg" },
+  { year: "2009", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – Carrefour", titleEn: "Distribution Center – Carrefour", loc: "Itapevi - SP", area: "Plataforma Logística", partners: "Diase • Sollos • Carrefour", img: "./assets/images/track_record/p08.jpg" },
+  { year: "2012", cat: "bigbox", catPt: "Loja Big Box", catEn: "Big Box Store", titlePt: "Loja Big Box – Cobasi", titleEn: "Big Box Store – Cobasi", loc: "Central Interlagos - SP", area: "Varejo Especializado Pet", partners: "Sollos • Cobasi", img: "./assets/images/track_record/p09.jpg" },
+  { year: "2014", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Atacadão", titleEn: "Big Box Store – Atacadão", loc: "Alagoinhas - BA", area: "Varejo Atacarejo", partners: "Sollos • Atacadão", img: "./assets/images/track_record/p10.jpg" },
+  { year: "2014", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Paulista - PE", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p11.jpg" },
+  { year: "2014", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – Assaí Atacadista", titleEn: "Distribution Center – Assaí Atacadista", loc: "Paulista - PE", area: "Operação Logística Regional", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p12.jpg" },
+  { year: "2015", cat: "shopping", catPt: "Loja Big Box / Shopping", catEn: "Big Box / Shopping Mall", titlePt: "Loja Big Box – C&C Casa e Construção", titleEn: "Big Box Store – C&C Casa e Construção", loc: "Central Plaza Shopping - SP", area: "Varejo Material de Construção", partners: "Sollos • C&C", img: "./assets/images/track_record/p13.jpg" },
+  { year: "2016", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – CONE / GPA", titleEn: "Distribution Center – CONE / GPA", loc: "Cabo de Santo Agostinho - PE", area: "Terreno: 303.000 m² • Construída: 109.359 m²", partners: "CONE • Sollos • GPA", img: "./assets/images/track_record/p14.jpg" },
+  { year: "2016", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Lauro de Freitas - BA", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p15.jpg" },
+  { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Camaçari - BA", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p16.jpg" },
+  { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Golf Club Salvador - BA", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p17.jpg" },
+  { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Jaraguá / Parada de Taipas - SP", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p18.jpg" },
+  { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Benfica / Sabão Rio - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p19.jpg" },
+  { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Balas Juquinha / Santo André - SP", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p20.jpg" },
+  { year: "2019", cat: "shopping", catPt: "Power Center", catEn: "Power Center", titlePt: "Power Center – Assaí + Obramax", titleEn: "Power Center – Assaí + Obramax", loc: "Praia Grande / SP", area: "Complexo Varejo & Atacado", partners: "Sollos • Obramax • Assaí", img: "./assets/images/track_record/p21.jpg" },
+  { year: "2019", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Mesquita (Rio Dutra) - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p22.jpg" },
+  { year: "2021", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Recife (Imbiribeira) - PE", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p23.jpg" },
+  { year: "2021", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Nova Iguaçu – Via Light - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p24.jpg" },
+  { year: "2021", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "São Gonçalo (Porto Velho) - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p25.jpg" },
+  { year: "2021", cat: "bigbox", catPt: "Big Box Construção", catEn: "Big Box Construction", titlePt: "Loja Big Box – Obramax", titleEn: "Big Box Store – Obramax", loc: "Mesquita - RJ", area: "Atacado de Construção", partners: "Sollos • Obramax", img: "./assets/images/track_record/p26.jpg" },
+  { year: "2021", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Dom Atacadista", titleEn: "Big Box Store – Dom Atacadista", loc: "Inhaúma - RJ", area: "Varejo Atacarejo", partners: "Sollos • Dom Atacadista", img: "./assets/images/track_record/p27.jpg" },
+  { year: "2021", cat: "terreno", catPt: "Terreno Expansão", catEn: "Expansion Land", titlePt: "Terreno Vizinho SH Central Plaza (Expansão)", titleEn: "Adjacent Land to Central Plaza Mall (Expansion)", loc: "Ipiranga – SP", area: "Área de Terreno: 56.370 m²", partners: "ACIL • Sollos • Savoy", img: "./assets/images/track_record/p28.jpg" },
+  { year: "Marco", cat: "terreno", catPt: "Terrenos & Incorporação", catEn: "Land & Development", titlePt: "Venda de Terreno Colgate-Palmolive (Living Magic Osasco)", titleEn: "Colgate-Palmolive Land Sale (Living Magic Osasco)", loc: "Osasco / SP", area: "Incorporação Residencial • Terrenos Estruturados", partners: "Colgate-Palmolive • Living", img: "./assets/images/track_record_colgate_living_magic.jpg" },
+  { year: "2022", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Araruama - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p29.jpg" },
+  { year: "2023", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Macaé - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p30.jpg" },
+  { year: "2023", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Bangu - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p31.jpg" },
+  { year: "2023", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Duque de Caxias - RJ", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p32.jpg" },
+  { year: "2023", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Olinda - PE", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p33.jpg" },
+  { year: "2023", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Dom Atacadista", titleEn: "Big Box Store – Dom Atacadista", loc: "Duque de Caxias - RJ", area: "Varejo Atacarejo", partners: "Sollos • Dom Atacadista", img: "./assets/images/track_record/p34.jpg" },
+  { year: "2024", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Guarujá - SP", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p35.jpg" },
+  { year: "2025", cat: "bigbox", catPt: "Big Box Construção", catEn: "Big Box Construction", titlePt: "Loja Big Box – Obramax", titleEn: "Big Box Store – Obramax", loc: "São Gonçalo - RJ", area: "Atacado de Construção", partners: "Sollos • Obramax", img: "./assets/images/track_record/p36.jpg" },
+  { year: "2027", cat: "bigbox", catPt: "Big Box Construção", catEn: "Big Box Construction", titlePt: "Loja Big Box – Obramax", titleEn: "Big Box Store – Obramax", loc: "Rodoanel / Carapicuíba - SP", area: "Atacado de Construção", partners: "Sollos • Obramax", img: "./assets/images/track_record/p37.jpg" }
+];
 
 // Inicializa a aplicação
 document.addEventListener('DOMContentLoaded', () => {
