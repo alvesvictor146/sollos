@@ -2403,12 +2403,12 @@ button {
 }
 
 .partner-logo-card {
-  width: 209px;
-  height: 106px;
+  width: 210px;
+  height: 105px;
   flex-shrink: 0;
   background: transparent;
   border: none;
-  padding: 4px 8px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
