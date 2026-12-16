@@ -993,15 +993,17 @@ html[lang="zh-CN"][data-theme="dark"] .theme-toggle-label::after {
   box-shadow: var(--shadow-hover);
 }
 
-/* Tarja de Logotipos Parceiros no Tema Escuro e Claro */
-[data-theme="dark"] .partner-logo-card:hover {
-  border-color: var(--gold);
-  box-shadow: 0 8px 22px rgba(198, 161, 91, 0.25);
+/* Tarja Branca de Logotipos Parceiros no Tema Escuro e Claro */
+[data-theme="dark"] .partner-logos-marquee {
+  background: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-[data-theme="light"] .partner-logo-card {
-  border-color: rgba(24, 24, 27, 0.08);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+[data-theme="light"] .partner-logos-marquee {
+  background: #FFFFFF;
+  border-top: 1px solid rgba(24, 24, 27, 0.08);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
 }
 
 /* Segmentos de Ativos no Tema Escuro e Claro */
