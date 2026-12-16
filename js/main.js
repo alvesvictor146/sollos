@@ -577,9 +577,11 @@ class SollosApp {
     if (!partnerLogosTrack) return;
 
     const totalLogos = 121;
+    const excludedLogos = new Set([24, 46, 58, 64, 104]);
     const fragment = document.createDocumentFragment();
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 1; i <= totalLogos; i++) {
+        if (excludedLogos.has(i)) continue;
         const num = String(i).padStart(3, '0');
         const card = document.createElement('div');
         card.className = 'partner-logo-card';
