@@ -2403,8 +2403,8 @@ button {
 }
 
 .partner-logo-card {
-  width: 190px;
-  height: 96px;
+  width: 209px;
+  height: 106px;
   flex-shrink: 0;
   background: transparent;
   border: none;
@@ -2438,8 +2438,8 @@ button {
     gap: 2rem;
   }
   .partner-logo-card {
-    width: 150px;
-    height: 78px;
+    width: 165px;
+    height: 86px;
     padding: 4px;
   }
 }
