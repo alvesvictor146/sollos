@@ -1004,4 +1004,58 @@ html[lang="zh-CN"][data-theme="dark"] .theme-toggle-label::after {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
+/* Segmentos de Ativos no Tema Escuro e Claro */
+[data-theme="dark"] .segments-filter-label::before {
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+[data-theme="dark"] .segments-filter-list {
+  scrollbar-color: rgba(198, 161, 91, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .segments-filter-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .segments-filter-list::-webkit-scrollbar-thumb {
+  background: rgba(198, 161, 91, 0.45);
+}
+
+[data-theme="dark"] .segments-filter-list::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+[data-theme="dark"] .segment-tab-btn:hover,
+[data-theme="dark"] .segment-tab-btn.active {
+  border-color: var(--gold);
+}
+
+[data-theme="dark"] .segment-tab-btn.active {
+  box-shadow: 0 0 0 1px rgba(198, 161, 91, 0.35), 0 10px 28px rgba(198, 161, 91, 0.28);
+}
+
+[data-theme="dark"] .segment-tab-btn.active .segment-tab-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 6, 7, 0.74) 0%,
+    rgba(160, 124, 64, 0.32) 50%,
+    rgba(6, 6, 7, 0.68) 100%
+  );
+}
+
+[data-theme="dark"] .segment-tab-btn.active .segment-tab-title {
+  color: var(--gold-light);
+}
+
+[data-theme="dark"] .segment-tab-btn.active::after {
+  background: var(--gold-gradient);
+}
+
+[data-theme="light"] .segments-filter-bar {
+  background: #FFFFFF;
+  border-color: rgba(24, 24, 27, 0.08);
+  box-shadow: var(--shadow-card);
+}
+
 

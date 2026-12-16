@@ -163,6 +163,7 @@ class SollosApp {
     this.initServiceModal();
     this.initTrackRecordPortfolio();
     this.initPartnerLogosMarquee();
+    this.initSegmentTabs();
     this.initContactForm();
     this.initSmoothNavScroll();
     this.checkInitialHash();
@@ -526,11 +527,13 @@ class SollosApp {
       const cat = lang === 'en' ? item.catEn : lang === 'zh' ? item.catEn : item.catPt;
       const ctaText = lang === 'en' ? 'Details ➔' : lang === 'zh' ? '详情 ➔' : 'Detalhes ➔';
 
+      const imgStyle = item.imgPos ? ` style="object-position: ${item.imgPos};"` : '';
+
       const card = document.createElement('article');
       card.className = 'track-mini-card';
       card.innerHTML = `
         <div class="track-mini-img">
-          <img src="${item.img}" alt="${title} - ${item.loc}" loading="lazy">
+          <img src="${item.img}" alt="${title} - ${item.loc}" loading="lazy"${imgStyle}>
           <span class="track-mini-year">${item.year}</span>
           <span class="track-mini-cat">${cat}</span>
         </div>
@@ -588,6 +591,25 @@ class SollosApp {
     partnerLogosTrack.appendChild(fragment);
   }
 
+  /* -------------------------------------------------------------
+     SELETOR DE SEGMENTOS DE ATIVOS (50 CATEGORIAS)
+  ------------------------------------------------------------- */
+  initSegmentTabs() {
+    const segmentBtns = document.querySelectorAll('.segment-tab-btn');
+    if (!segmentBtns.length) return;
+
+    segmentBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        segmentBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      });
+    });
+  }
+
   initHeroVideoAutoplay() {
     const videos = document.querySelectorAll('video[muted]');
     videos.forEach(video => {
@@ -624,7 +646,7 @@ const SOLLOS_TRACK_RECORD_PORTFOLIO = [
   { year: "2014", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Paulista - PE", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p11.jpg" },
   { year: "2014", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – Assaí Atacadista", titleEn: "Distribution Center – Assaí Atacadista", loc: "Paulista - PE", area: "Operação Logística Regional", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p12.jpg" },
   { year: "2015", cat: "shopping", catPt: "Loja Big Box / Shopping", catEn: "Big Box / Shopping Mall", titlePt: "Loja Big Box – C&C Casa e Construção", titleEn: "Big Box Store – C&C Casa e Construção", loc: "Central Plaza Shopping - SP", area: "Varejo Material de Construção", partners: "Sollos • C&C", img: "./assets/images/track_record/p13.jpg" },
-  { year: "2016", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – CONE / GPA", titleEn: "Distribution Center – CONE / GPA", loc: "Cabo de Santo Agostinho - PE", area: "Terreno: 303.000 m² • Construída: 109.359 m²", partners: "CONE • Sollos • GPA", img: "./assets/images/track_record/p14.jpg" },
+  { year: "2016", cat: "cd", catPt: "Centro de Distribuição", catEn: "Distribution Center", titlePt: "Centro de Distribuição – CONE / GPA", titleEn: "Distribution Center – CONE / GPA", loc: "Cabo de Santo Agostinho - PE", area: "Terreno: 303.000 m² • Construída: 109.359 m²", partners: "CONE • Sollos • GPA", img: "./assets/images/track_record/p14.jpg", imgPos: "center 8%" },
   { year: "2016", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Lauro de Freitas - BA", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p15.jpg" },
   { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Camaçari - BA", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p16.jpg" },
   { year: "2018", cat: "bigbox", catPt: "Big Box & Atacarejo", catEn: "Big Box Retail", titlePt: "Loja Big Box – Assaí Atacadista", titleEn: "Big Box Store – Assaí Atacadista", loc: "Golf Club Salvador - BA", area: "Varejo Atacarejo", partners: "Sollos • Assaí Atacadista", img: "./assets/images/track_record/p17.jpg" },
