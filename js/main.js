@@ -586,7 +586,7 @@ class SollosApp {
         const card = document.createElement('div');
         card.className = 'partner-logo-card';
         if (pass === 1) card.setAttribute('aria-hidden', 'true');
-        card.innerHTML = `<img src="./assets/images/partners/logo_${num}.jpg" alt="Empresa Parceira ${i}" loading="lazy">`;
+        card.innerHTML = `<img src="./assets/images/partners/logo_${num}.png" alt="Empresa Parceira ${i}" loading="lazy">`;
         fragment.appendChild(card);
       }
     }
