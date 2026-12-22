@@ -570,14 +570,14 @@ class SollosApp {
   }
 
   /* -------------------------------------------------------------
-     TARJA HORIZONTAL SEQUENCIAL DE LOGOTIPOS (121 PARCEIROS)
+     TARJA HORIZONTAL SEQUENCIAL DE LOGOTIPOS (142 PARCEIROS)
   ------------------------------------------------------------- */
   initPartnerLogosMarquee() {
     const partnerLogosTrack = document.getElementById('partnerLogosTrack');
     if (!partnerLogosTrack) return;
 
-    const totalLogos = 121;
-    const excludedLogos = new Set([24, 46, 58, 64, 104]);
+    const totalLogos = 148;
+    const excludedLogos = new Set([24, 46, 56, 58, 64, 104]);
     const fragment = document.createDocumentFragment();
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 1; i <= totalLogos; i++) {
@@ -586,7 +586,7 @@ class SollosApp {
         const card = document.createElement('div');
         card.className = 'partner-logo-card';
         if (pass === 1) card.setAttribute('aria-hidden', 'true');
-        card.innerHTML = `<img src="./assets/images/partners/logo_${num}.png?v=20261222-1" alt="Empresa Parceira ${i}" loading="lazy">`;
+        card.innerHTML = `<img src="./assets/images/partners/logo_${num}.png?v=20261222-2" alt="Empresa Parceira ${i}" loading="lazy">`;
         fragment.appendChild(card);
       }
     }
